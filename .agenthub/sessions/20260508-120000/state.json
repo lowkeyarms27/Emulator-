@@ -1,0 +1,9 @@
+{
+  "session_id": "20260508-120000",
+  "status": "running",
+  "agents": {
+    "agent-1": { "status": "dispatched", "branch": "hub/20260508-120000/agent-1/attempt-1" },
+    "agent-2": { "status": "dispatched", "branch": "hub/20260508-120000/agent-2/attempt-1" },
+    "agent-3": { "status": "dispatched", "branch": "hub/20260508-120000/agent-3/attempt-1" }
+  }
+}
