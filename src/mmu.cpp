@@ -28,7 +28,7 @@ uint8_t MMU::read(uint16_t addr) const {
         // I/O registers
         switch (addr) {
             case 0xFF00: return joypad ? joypad->read() : 0xFF;
-            case 0xFF03: return timer ? timer->div : 0xFF;
+            case 0xFF04: return timer ? timer->div : 0xFF;
             case 0xFF05: return timer ? timer->tima : 0xFF;
             case 0xFF06: return timer ? timer->tma : 0xFF;
             case 0xFF07: return timer ? timer->tac : 0xFF;
@@ -62,7 +62,7 @@ void MMU::write(uint16_t addr, uint8_t val) {
     if (addr < 0xFF80) {
         switch (addr) {
             case 0xFF00: if (joypad) joypad->write(val); return;
-            case 0xFF03: if (timer)  timer->div = 0; return;
+            case 0xFF04: if (timer)  timer->div = 0; return; // writing any value resets DIV
             case 0xFF05: if (timer)  timer->tima = val; return;
             case 0xFF06: if (timer)  timer->tma  = val; return;
             case 0xFF07: if (timer)  timer->tac  = val; return;
@@ -77,6 +77,12 @@ void MMU::write(uint16_t addr, uint8_t val) {
             case 0xFF49: if (ppu) ppu->obp1 = val; return;
             case 0xFF4A: if (ppu) ppu->wy   = val; return;
             case 0xFF4B: if (ppu) ppu->wx   = val; return;
+            case 0xFF46: { // OAM DMA
+                uint16_t src = (uint16_t)val << 8;
+                for (int i = 0; i < 0xA0; ++i)
+                    if (ppu) ppu->writeOAM(0xFE00 + i, read(src + i));
+                return;
+            }
             default:     if (apu) apu->write(addr, val); return;
         }
     }

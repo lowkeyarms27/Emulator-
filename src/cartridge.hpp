@@ -35,4 +35,13 @@ private:
 
     uint8_t readMBC1(uint16_t addr) const;
     void    writeMBC1(uint16_t addr, uint8_t val);
+
+    uint8_t readMBC3(uint16_t addr) const;
+    void    writeMBC3(uint16_t addr, uint8_t val);
+
+    uint8_t readMBC5(uint16_t addr) const;
+    void    writeMBC5(uint16_t addr, uint8_t val);
+
+    // MBC5 needs 9-bit ROM bank
+    int romBankHi{0};
 };

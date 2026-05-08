@@ -57,6 +57,8 @@ public:
 private:
     PPUMode mode{PPUMode::OAMSearch};
     int     modeCycles{};
+    int     windowLine{};          // window's own internal line counter
+    uint8_t bgPixels[GB_SCREEN_W]{}; // BG color indices for sprite priority
 
     void renderScanline();
     void renderBackground();
