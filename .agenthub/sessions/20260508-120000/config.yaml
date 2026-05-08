@@ -1,0 +1,9 @@
+session_id: 20260508-120000
+task: "Implement all Sharp LR35902 CPU opcodes in src/cpu.cpp executeOpcode() and executeCB()"
+base_branch: master
+agent_count: 3
+eval_mode: metric
+eval_cmd: "cmake --build build --config Release && cd build && ctest --output-on-failure"
+eval_metric: test_pass_rate
+eval_direction: higher
+created_at: "2026-05-08T12:00:00Z"
